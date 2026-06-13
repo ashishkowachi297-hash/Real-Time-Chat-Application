@@ -56,6 +56,13 @@ export const signup = async (req, res) => {
 export const login = async (req, res) => {
 	try {
 		const { username, password } = req.body;
+
+		if (!username || !password) {
+			return res.status(403).json({
+				message: "Username or Password missing"
+			})
+		}
+
 		const user = await User.findOne({ username });
 		const isPasswordCorrect = await bcrypt.compare(password, user?.password || "");
 
